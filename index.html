@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeSport - Toko Sepatu Modern</title>
+    <!-- Mengambil Font dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Mengambil Icon Library (FontAwesome) untuk ikon UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="app.navigate('home')">PrimeSport</a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#" onclick="app.navigate('home')" class="active">Beranda</a>
+                <a href="#" onclick="app.navigate('about')">Tentang Kami</a>
+                <a href="#" onclick="app.navigate('products')">Produk</a>
+                <a href="#" onclick="app.navigate('contact')">Kontak</a>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="cart-icon" onclick="app.navigate('cart')">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="mobile-menu-btn" onclick="app.toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        
+        <!-- Section: Beranda -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Langkah Pasti Gaya Masa Depan</h1>
+                    <p>Temukan koleksi sepatu eksklusif dengan kenyamanan terbaik untuk setiap aktivitas Anda.</p>
+                    <button class="btn" onclick="app.navigate('products')">Belanja Sekarang</button>
+                </div>
+            </div>
+            <div class="container hero-features">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Gratis Ongkir</h3>
+                        <p>Untuk pembelian di atas Rp 500rb</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Kualitas Premium</h3>
+                        <p>Bahan pilihan terbaik</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Support 24/7</h3>
+                        <p>Layanan pelanggan setiap saat</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Tentang Kami -->
+        <section id="about" class="page-section container">
+            <div class="section-title">
+                <h2>Tentang Kami</h2>
+                <span></span>
+            </div>
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="img/sepatu1.jpeg" alt="Tentang PrimeSport">
+                </div>
+                <div class="about-text">
+                    <h3>Menemani Setiap Langkah Anda</h3>
+                    <p style="margin-top: 15px; color: #555;">
+                        PrimeSport didirikan pada tahun 2020 dengan satu misi sederhana: menyediakan sepatu berkualitas tinggi yang tidak hanya nyaman dipakai tetapi juga meningkatkan kepercayaan diri pemakainya. Kami percaya bahwa sepatu bukan sekadar alas kaki, melainkan pernyataan gaya.
+                    </p>
+                    <p style="margin-top: 15px; color: #555;">
+                        Sebagai UMKM lokal, kami bangga memproduksi sepatu dengan sentuhan pengrajin berpengalaman, memadukan material kulit sintetis berkualitas dan desain modern yang relevan dengan tren masa kini.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Produk -->
+        <section id="products" class="page-section container">
+            <div class="section-title">
+                <h2>Katalog Produk</h2>
+                <span></span>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <button class="filter-btn active" onclick="app.filterCategory('all')">Semua</button>
+                    <button class="filter-btn" onclick="app.filterCategory('pria')">Pria</button>
+                    <button class="filter-btn" onclick="app.filterCategory('wanita')">Wanita</button>
+                    <button class="filter-btn" onclick="app.filterCategory('anak')">Anak</button>
+                </div>
+                <div class="filter-group">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Cari sepatu..." onkeyup="app.searchProduct()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <select id="priceFilter" onchange="app.sortPrice()" style="padding: 8px; border-radius: 20px; border: 1px solid #ccc;">
+                        <option value="default">Urutkan Harga</option>
+                        <option value="low">Termurah</option>
+                        <option value="high">Termahal</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Produk akan dimuat oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- Section: Detail Produk -->
+        <section id="product-detail" class="page-section container">
+            <button class="btn-outline" onclick="app.navigate('products')" style="margin-bottom: 20px;">
+                <i class="fas fa-arrow-left"></i> Kembali ke Katalog
+            </button>
+            <div class="product-detail-container" id="productDetailContent">
+                <!-- Detail produk dimuat JS -->
+            </div>
+        </section>
+
+        <!-- Section: Keranjang -->
+        <section id="cart" class="page-section container">
+            <div class="section-title">
+                <h2>Keranjang Belanja</h2>
+                <span></span>
+            </div>
+            <div class="cart-wrapper" id="cartContent">
+                <!-- Konten keranjang dimuat JS -->
+            </div>
+        </section>
+
+        <!-- Section: Checkout -->
+        <section id="checkout" class="page-section container">
+            <div class="section-title">
+                <h2>Checkout</h2>
+                <span></span>
+            </div>
+            <div class="checkout-form">
+                <form id="checkoutForm" onsubmit="app.processCheckout(event)">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="custName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" id="custPhone" placeholder="08xxxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat Pengiriman</label>
+                        <textarea id="custAddress" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Metode Pembayaran</label>
+                        <select id="paymentMethod">
+                            <option value="Transfer Bank">Transfer Bank (BCA/Mandiri)</option>
+                            <option value="COD">Bayar di Tempat (COD)</option>
+                            <option value="E-Wallet">E-Wallet (GoPay/OVO/Dana)</option>
+                        </select>
+                    </div>
+                    
+                    <div style="background: #f9f9f9; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                        <strong>Total Tagihan:</strong> <span id="checkoutTotal" style="color: var(--accent-color); font-size: 1.2rem;">Rp 0</span>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section: Kontak -->
+        <section id="contact" class="page-section container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <span></span>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jl. Sepatu Keren No. 123, Jakarta Selatan, Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telepon</h4>
+                            <p>+62 812 3456 7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@primesport.com</p>
+                        </div>
+                    </div>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <!-- Placeholder Map -->
+                    <i class="fas fa-map" style="margin-right: 10px;"></i> Google Maps Area
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>PrimeSport</h3>
+                    <p style="color: #aaa; font-size: 0.9rem;">Toko sepatu modern yang menyediakan kenyamanan dan gaya untuk setiap langkah Anda.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="#" onclick="app.navigate('home')">Beranda</a></li>
+                        <li><a href="#" onclick="app.navigate('products')">Produk</a></li>
+                        <li><a href="#" onclick="app.navigate('about')">Tentang Kami</a></li>
+                        <li><a href="#" onclick="app.navigate('contact')">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="#">Panduan Ukuran</a></li>
+                        <li><a href="#">Pengembalian Barang</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PrimeSport Shoes. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Item berhasil ditambahkan ke keranjang!</div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script src="script.js"></script>
+</body>
+</html>
